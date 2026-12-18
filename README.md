@@ -34,7 +34,7 @@ Two output heads sit on the decoder. For the motif task, a class head takes the 
 
 For base-pair prediction the mask head is replaced by a bilinear pair head. Two separate convolutions project the decoder features into vectors a and b at each position c, and the score for a pair between positions i and j is their inner product, offset by a learned bias indexed by a bucketed separation between the two positions:
 
-```latex
+```math
 S_{ij} = \sum_{c} a_c(i)\, b_c(j) + \beta_{d(i,j)}, \qquad P = \tfrac{1}{2}\left(S + S^{\mathsf{T}}\right)
 ```
 
@@ -42,7 +42,7 @@ The matrix is symmetrized because pairing is mutual. The separation bias encodes
 
 A pair head of this form scores each cell from two per-base vectors, which means that no candidate pair is visible to any other during scoring. A refinement stage follows for that reason: dilated two-dimensional convolutions applied over the pair matrix as a residual correction, with the output layer initialized to zero so that the stage begins as an exact identity.
 
-```latex
+```math
 P' = P + g(P), \qquad g(\cdot)\big|_{\text{init}} = 0
 ```
 
